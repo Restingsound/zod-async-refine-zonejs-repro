@@ -1,0 +1,14 @@
+{
+  "name": "zod-async-refine-zonejs-repro",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "repro": "node repro.mjs",
+    "control": "node control.mjs"
+  },
+  "dependencies": {
+    "zod": "4.3.6",
+    "zone.js": "0.15.0"
+  }
+}
