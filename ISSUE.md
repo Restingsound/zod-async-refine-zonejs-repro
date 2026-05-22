@@ -48,8 +48,8 @@ console.log("result.error?.issues:", result.error?.issues);
   "private": true,
   "type": "module",
   "dependencies": {
-    "zod": "4.3.6",
-    "zone.js": "0.15.0"
+    "zod": "4.4.3",
+    "zone.js": "0.16.2"
   }
 }
 ```
@@ -127,7 +127,7 @@ if (asyncResult || isThenable(_)) {
 
 This is the idiomatic Promise/A+ approach and is robust to any environment that wraps, subclasses, or replaces `Promise`. It also matches how `await` itself recognizes thenables internally (which is precisely why the async refinement's body runs correctly even though zod misclassifies the return type).
 
-Same pattern would apply at every other `instanceof Promise` site inside zod core (e.g. `$ZodType.init`'s parse-flow checks at lines around 47, 83, 98, 107, 1815, 1845, 1852, etc. in v4.3.6).
+Same pattern would apply at every other `instanceof Promise` site inside zod v4 core (in `packages/core/src/schemas.ts` — `$ZodType.init`'s `runChecks` loop, the pipe/codec result handlers, and `parseAsync` itself).
 
 ## Affected environments
 
@@ -136,7 +136,7 @@ Same pattern would apply at every other `instanceof Promise` site inside zod cor
 - `@opentelemetry/context-zone` (transitive Zone.js)
 - Any custom code that does `globalThis.Promise = SubclassOfPromise` for context tracking
 
-Confirmed broken with: `zod@4.3.6`, `zone.js@0.15.0`, Node 22.
+Confirmed broken with: `zod@4.4.3` (latest at time of filing), `zone.js@0.16.2` (latest), Node 22.
 
 ## Workarounds (for users hitting this)
 
