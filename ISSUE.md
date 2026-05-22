@@ -12,7 +12,7 @@ This breaks form validation in any app that uses zod async refinements alongside
 
 ## Minimum reproduction
 
-Repro repo: <fill in after publishing> — also pasted below.
+Repro repo: https://github.com/Restingsound/zod-async-refine-zonejs-repro — also pasted below.
 
 ```js
 // repro.mjs
